@@ -5,10 +5,10 @@ from typing import Literal
 import pandas as pd
 from dotenv import load_dotenv
 
-from ..config import DATA_REPOSITORY_URL, RAW_DATA_DIR
+from ..config import DATA_REF, DATA_REPOSITORY_URL, ENV_FILE, RAW_DATA_DIR
 from .schemas import ListingSchema, SeenFrequentSchema, SeenSchema
 
-load_dotenv()
+load_dotenv(ENV_FILE)
 
 def _load_from_repo(file_name: str, cache: Literal["build", "use"] | None = None) -> pd.DataFrame:
 
@@ -18,7 +18,7 @@ def _load_from_repo(file_name: str, cache: Literal["build", "use"] | None = None
     if cache == "use" and local_file.exists(): 
         return pd.read_csv(local_file, dtype=str)
 
-    csv_url: str = f"{DATA_REPOSITORY_URL}/data/{file_name}?ref=main"
+    csv_url: str = f"{DATA_REPOSITORY_URL}/data/{file_name}{DATA_REF}"
 
     df: pd.DataFrame = pd.read_csv(
         csv_url,
@@ -29,7 +29,7 @@ def _load_from_repo(file_name: str, cache: Literal["build", "use"] | None = None
         dtype=str
     )
 
-    if cache == "build":
+    if cache:
         df.to_csv(local_file, index=False)
 
     return df
@@ -38,19 +38,19 @@ def _load_from_repo(file_name: str, cache: Literal["build", "use"] | None = None
 def load_listings_df(cache: Literal["build", "use"] | None = None) -> pd.DataFrame:
 
     df = _load_from_repo(file_name="listings.csv", cache=cache)
-    df = ListingSchema.validate(df)
+    df = ListingSchema.validate(df, lazy=True)
     return df
 
 
 def load_seen_df(cache: Literal["build", "use"] | None = None) -> pd.DataFrame:
     
     df = _load_from_repo(file_name="seen.csv", cache=cache)
-    df = SeenSchema.validate(df)
+    df = SeenSchema.validate(df, lazy=True)
     return df
 
 
 def load_seen_frequent_df(cache: Literal["build", "use"] | None = None) -> pd.DataFrame:
 
     df = _load_from_repo(file_name="seen_frequent.csv", cache=cache)
-    df = SeenFrequentSchema.validate(df)
+    df = SeenFrequentSchema.validate(df, lazy=True)
     return df
