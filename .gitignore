@@ -6,6 +6,10 @@
 
 scratchpad/
 
+# Private scraped data (local cache of the scraper repo); the synthetic examples stay tracked
+data/raw/*
+!data/raw/*.example.csv
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
@@ -68,6 +72,7 @@ ipython_config.py
 # Environments (uv / venv / virtualenv)
 .env
 .env.*
+!.env.example
 .venv/
 env/
 venv/
