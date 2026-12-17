@@ -12,10 +12,30 @@ dependencies = [
     "ipykernel>=7.4.0",
     "matplotlib>=3.11.2",
     "pandas>=3.0.6",
+    "pandera[pandas]>=0.36.0",
+    "python-dotenv>=1.2.4",
     "requests>=2.34.2",
     "tzdata>=2026.5",
 ]
 
+[build-system]
+requires = ["uv_build>=0.13.1,<0.14.0"]
+build-backend = "uv_build"
+
 [tool.uv]
-package = false
+package = true
 python-preference = "managed"
+
+[tool.uv.build-backend]
+module-name = "wg_analysis"
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.8",
+]
+
+[tool.ruff]
+src = ["src", "figs"]
+
+[tool.ruff.lint]
+extend-select = ["I"]
