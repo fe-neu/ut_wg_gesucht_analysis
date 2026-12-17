@@ -1,0 +1,80 @@
+\documentclass{article}
+
+% if you need to pass options to natbib, use, e.g.:
+%     \PassOptionsToPackage{numbers, compress}{natbib}
+% before loading neurips_2026
+
+% ready for submission
+\usepackage[preprint]{neurips_2026}
+
+% to compile a preprint version, e.g., for submission to arXiv, add the
+% [preprint] option:
+%     \usepackage[preprint]{neurips_2026}
+
+% to compile a camera-ready version, add the [final] option, e.g.:
+%     \usepackage[final]{neurips_2026}
+
+% to avoid loading the natbib package, add option nonatbib:
+%    \usepackage[nonatbib]{neurips_2026}
+
+\usepackage[utf8]{inputenc} % allow utf-8 input
+\usepackage[T1]{fontenc}    % use 8-bit T1 fonts
+\usepackage[colorlinks=true]{hyperref}       % hyperlinks
+\usepackage{url}            % simple URL typesetting
+\usepackage{booktabs}       % professional-quality tables
+\usepackage{amsfonts}       % blackboard math symbols
+\usepackage{nicefrac}       % compact symbols for 1/2, etc.
+\usepackage{microtype}      % microtypography
+\usepackage{xcolor}         % colors
+\usepackage{graphicx}
+
+\title{Predicting Acceptance Probabilities\\ from Trivial Features}
+
+% The \author macro works with any number of authors. There are two commands
+% used to separate the names and addresses of multiple authors: \And and \AND.
+%
+% Using \And between authors leaves it to LaTeX to determine where to break the
+% lines. Using \AND forces a line break at that point. So, if LaTeX puts 3 of 4
+% authors names on the first line, and the last on the second line, try using
+% \AND instead of \And before the third author name.
+
+\author{%
+  Felix Neu\\
+  Matrikelnummer 7593875\\
+  \texttt{felix.neu@student.uni-tuebingen.de} \\
+  \And
+  Tom Fischer\\
+  Matrikelnummer 7599778\\
+  \texttt{dummymail2@uni-tuebingen.de} \\
+  \And
+  Nico Wagner\\
+  Matrikelnummer 7436176\\
+  \texttt{dummymail2@uni-tuebingen.de} \\
+  \And
+  Nathan Söding\\
+  Matrikelnummer 7628076\\
+  \texttt{dummymail2@uni-tuebingen.de} \\
+}
+
+\begin{document}
+
+\maketitle
+
+\input{sections/abstract.tex}
+
+You can find a detailed example and instructions on how to use this style file in the attached \texttt{neurips\_2026.tex} file. This includes instructions for how to lay out citations.
+
+The report is at most 4 pages. The Use of AI Tools section, the Statement of Contributions, the references and any appendices follow on additional pages; examiners are not required to read the appendices. If your analysis deviates from your preregistration, say where and why. Give the link to your repository and the tag of the submitted version here: \url{https://github.com/your-team/your-repo}, tag \texttt{submission}.
+
+\section{Section 1}
+\subsection{Subsectionheader}
+
+\section{Section 2}
+
+\input{sections/ai_tools.tex}
+
+\input{sections/contributions.tex}
+
+\input{sections/references.tex}
+
+\end{document}

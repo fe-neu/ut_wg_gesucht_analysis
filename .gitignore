@@ -88,6 +88,9 @@ cython_debug/
 # LaTeX
 # =========================================================
 
+# Compiled files
+*.pdf
+
 # Core auxiliary files
 *.aux
 *.lof

@@ -1,0 +1,20 @@
+\section{Use of AI Tools}
+This section does not count towards the 4 pages. For every AI tool you used, give the tool, the model and its version (as the tool shows it), how you accessed it (free tier, paid subscription, university licence, API), who used it, and what for. Then say how you checked what it produced. If you used no AI tools, say so.
+
+\emph{Here is an example:}
+
+\begin{center}
+\small
+\begin{tabular}{lllll}
+\toprule
+Tool & Model & Access & Used by & Used for \\
+\midrule
+ChatGPT & GPT-5 & paid (ChatGPT Plus) & XX, AA & data cleaning, plots \\
+Claude Code & Claude Sonnet 4.5 & API, team budget & YY & refactoring the pipeline \\
+GitHub Copilot & default & free (GitHub Education) & all & code completion \\
+DeepL & --- & free tier & ZZ & translating documentation \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+ChatGPT wrote a first version of the data-cleaning script; AA checked it against the raw files and corrected it, because it had silently dropped all rows with a missing age. Claude Code ran in our repository and changed files directly; YY reviewed every change before committing it and re-ran the analysis to confirm that the numbers in Table~1 did not change.
