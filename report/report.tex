@@ -28,7 +28,7 @@
 \usepackage{xcolor}         % colors
 \usepackage{graphicx}
 
-\title{Predicting Acceptance Probabilities\\ from Trivial Features}
+\title{Explaining WG Room Prices\\ from Listing Features}
 
 % The \author macro works with any number of authors. There are two commands
 % used to separate the names and addresses of multiple authors: \And and \AND.
@@ -45,15 +45,15 @@
   \And
   Tom Fischer\\
   Matrikelnummer 7599778\\
-  \texttt{dummymail2@uni-tuebingen.de} \\
-  \And
+  \texttt{tom.fischer@student.uni-tuebingen.de} \\
+  \and
   Nico Wagner\\
   Matrikelnummer 7436176\\
-  \texttt{dummymail2@uni-tuebingen.de} \\
+  \texttt{nico.wagner@student.uni-tuebingen.de} \\
   \And
   Nathan Söding\\
   Matrikelnummer 7628076\\
-  \texttt{dummymail2@uni-tuebingen.de} \\
+  \texttt{nathan.soeding@student.uni-tuebingen.de} \\
 }
 
 \begin{document}
@@ -66,21 +66,20 @@ You can find a detailed example and instructions on how to use this style file i
 
 The report is at most 4 pages. The Use of AI Tools section, the Statement of Contributions, the references and any appendices follow on additional pages; examiners are not required to read the appendices. If your analysis deviates from your preregistration, say where and why. Give the link to your repository and the tag of the submitted version here: \url{https://github.com/your-team/your-repo}, tag \texttt{submission}.
 
-\section{Section 1}
-\subsection{Subsectionheader}
-\begin{figure}[t]
-  \centering
-  \includegraphics{figures/example_figure.pdf}
-  \caption{What it shows. Key takeaway.}
-  \label{fig:test_figure}
-\end{figure}
+\input{sections/introduction.tex}
 
-\section{Section 2}
+\input{sections/methods.tex}
+
+\input{sections/results.tex}
+
+\input{sections/discussion.tex}
 
 \input{sections/ai_tools.tex}
 
 \input{sections/contributions.tex}
 
-\input{sections/references.tex}
+% Uncomment once Citations exist.
+% \bibliographystyle{plainnat}
+% \bibliography{references}
 
 \end{document}
